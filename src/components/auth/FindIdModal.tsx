@@ -10,20 +10,25 @@ import { findId } from '@/apis/accountApi';
 
 type Props = { open: boolean; onClose?: () => void };
 
-/** 아이디 찾기: 가입한 이메일로 가린 아이디를 보여 준다. */
+/** 아이디 찾기: 가입한 이메일로 가린 아이디를 보여 준다. 열 때마다 입력값이 비도록 폼을 새로 그린다. */
 export default function FindIdModal({ open, onClose }: Props) {
+  return (
+    <ModalBase open={open} onClose={onClose}>
+      {open && <FindIdForm />}
+    </ModalBase>
+  );
+}
+
+function FindIdForm() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [email, setEmail] = useState('');
   const [found, setFound] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
-    setEmail('');
-    setFound(null);
     const timer = setTimeout(() => inputRef.current?.focus(), 0);
     return () => clearTimeout(timer);
-  }, [open]);
+  }, []);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,7 +48,7 @@ export default function FindIdModal({ open, onClose }: Props) {
   };
 
   return (
-    <ModalBase open={open} onClose={onClose}>
+    <>
       <h3 className="text-black-normal mb-4 text-center text-lg font-bold md:mb-6 md:text-xl">
         아이디 찾기
       </h3>
@@ -66,6 +71,6 @@ export default function FindIdModal({ open, onClose }: Props) {
           확인
         </Button>
       </form>
-    </ModalBase>
+    </>
   );
 }

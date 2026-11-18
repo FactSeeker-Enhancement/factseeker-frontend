@@ -127,6 +127,8 @@ apiClient.interceptors.response.use(
       } catch (e) {
         clearTokens();
         if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
+          // 컴포넌트 밖(axios 인터셉터)이라 router를 쓸 수 없고, 상태를 비우려고 전체를 다시 불러온다
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
           window.location.href = '/login';
         }
         return Promise.reject(e);

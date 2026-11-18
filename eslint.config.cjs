@@ -1,19 +1,17 @@
 // eslint.config.cjs
-const { FlatCompat } = require('@eslint/eslintrc');
+const nextCoreWebVitals = require('eslint-config-next/core-web-vitals');
 
 const tsParser = require('@typescript-eslint/parser');
 const tseslint = require('@typescript-eslint/eslint-plugin');
 const react = require('eslint-plugin-react');
 const importPlugin = require('eslint-plugin-import');
 const prettier = require('eslint-plugin-prettier');
-const compat = new FlatCompat({ baseDirectory: __dirname });
 
 module.exports = [
   // 1) 무시 경로
   { ignores: ['.next/**', 'node_modules/**'] },
-  ...compat.config({
-    extends: ['next/core-web-vitals'],
-  }),
+  // Next 16: eslint-config-next가 flat config를 바로 내보냄(FlatCompat 불필요)
+  ...nextCoreWebVitals,
 
   // 프로젝트 공통 규칙 주입
   {

@@ -32,10 +32,8 @@ module.exports = {
         'true-5': 'var(--true-5)',
       },
       backgroundImage: {
-        'main-gradient-desktop':
-          'linear-gradient(180deg, #000000 4%, #B1C8FF 14%, #FFFFFF 16%)',
-        'main-gradient-mobile':
-          'linear-gradient(180deg, #000000 2%, #B1C8FF 12%, #FFFFFF 14%)',
+        'main-gradient-desktop': 'linear-gradient(180deg, #000000 4%, #B1C8FF 14%, #FFFFFF 16%)',
+        'main-gradient-mobile': 'linear-gradient(180deg, #000000 2%, #B1C8FF 12%, #FFFFFF 14%)',
       },
     },
   },
