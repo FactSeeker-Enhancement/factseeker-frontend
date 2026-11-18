@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+// 본문 글꼴. 글자 범위별로 나눈 파일이라 화면에 쓰인 글자의 묶음만 받는다.
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '@/styles/globals.css';
 import CustomToaster from '@/components/ui/customToaster';
 import AuthInitializer from '@/components/layout/AuthInitializer';

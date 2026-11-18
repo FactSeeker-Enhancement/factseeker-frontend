@@ -8,7 +8,7 @@ const colorMap: Record<ButtonColor, string> = {
   naver: 'bg-[#03C75A] text-white hover:bg-[#03C75A]',
   black: 'bg-black-normal text-white hover:bg-black-alternative',
   gray: 'bg-gray-normal text-black-normal hover:bg-gray-strong',
-  purple: 'bg-primary-normal text-white hover:bg-primary-light',
+  purple: 'bg-primary-normal text-white hover:brightness-110',
 };
 
 const outlineMap: Record<ButtonColor, string> = {

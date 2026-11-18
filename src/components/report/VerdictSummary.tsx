@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { VERDICT_COLOR, VERDICT_LABEL, VERDICT_ORDER } from '@/constants/verdict';
+import { VERDICT_ACCENT, VERDICT_LABEL, VERDICT_ORDER } from '@/constants/verdict';
 import type { VerdictType } from '@/types/analysis';
 
 /** 영상·기사 전체를 점수 하나가 아니라 판정 분포로 요약한다 ("10개 중 일치 5, 불일치 2 …"). */
@@ -13,20 +13,26 @@ export default function VerdictSummary({
   const parts = VERDICT_ORDER.filter((v) => (distribution[v] ?? 0) > 0);
 
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-sm md:p-6">
-      <h2 className="text-black-normal mb-3 text-base font-bold md:text-xl">
-        주장 {total}개 판정 요약
+    <section className="rounded-2xl bg-white p-5 shadow-sm md:p-6">
+      <h2 className="text-black-normal text-base font-bold md:text-lg">
+        주장 <span className="text-primary-normal">{total}개</span> 판정 요약
       </h2>
-      <ul className="flex flex-wrap gap-2">
+      {/* 분포 막대: 판정마다 개수만큼 너비. 글자로도 같은 내용을 아래에 적는다. */}
+      <div className="mt-4 flex h-3 w-full gap-0.5 overflow-hidden rounded-full" aria-hidden>
         {parts.map((v) => (
-          <li
+          <span
             key={v}
-            className={clsx(
-              'rounded-full px-3 py-1 text-xs font-semibold md:text-sm',
-              VERDICT_COLOR[v],
-            )}
-          >
-            {VERDICT_LABEL[v]} {distribution[v]}
+            className={clsx('h-full', VERDICT_ACCENT[v])}
+            style={{ width: `${((distribution[v] ?? 0) / total) * 100}%` }}
+          />
+        ))}
+      </div>
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        {parts.map((v) => (
+          <li key={v} className="text-black-normal flex items-center gap-2 text-xs md:text-sm">
+            <span className={clsx('h-2.5 w-2.5 rounded-full', VERDICT_ACCENT[v])} />
+            {VERDICT_LABEL[v]}
+            <span className="font-bold tabular-nums">{distribution[v]}</span>
           </li>
         ))}
       </ul>

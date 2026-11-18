@@ -30,7 +30,9 @@ export default function FailurePanel({ canRetry, url }: { canRetry: boolean; url
       className="flex flex-col items-center gap-4 rounded-2xl bg-white p-6 text-center shadow-sm md:p-8"
       role="alert"
     >
-      <HiOutlineExclamationTriangle size={40} className="text-black-normal" />
+      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-rose-50">
+        <HiOutlineExclamationTriangle size={28} className="text-rose-600" />
+      </span>
       <p className="text-black-normal text-sm font-semibold md:text-lg">
         {canRetry
           ? '분석에 실패했습니다'
@@ -38,11 +40,11 @@ export default function FailurePanel({ canRetry, url }: { canRetry: boolean; url
       </p>
       {canRetry &&
         (url ? (
-          <Button color="black" size="lg" onClick={retry} disabled={submitting}>
+          <Button color="purple" size="lg" onClick={retry} disabled={submitting}>
             {submitting ? '요청 중…' : '다시 분석'}
           </Button>
         ) : (
-          <Button color="black" size="lg" onClick={() => router.push('/')}>
+          <Button color="purple" size="lg" onClick={() => router.push('/')}>
             처음 화면에서 다시 요청하기
           </Button>
         ))}

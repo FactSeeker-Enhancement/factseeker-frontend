@@ -12,7 +12,9 @@ export default function ClaimList({ claims }: { claims: ClaimView[] }) {
   if (claims.length === 0) return null;
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-black-normal text-base font-bold md:text-xl">주장별 판정</h2>
+      <h2 className="text-black-normal mt-2 text-base font-bold md:text-lg">
+        주장별 판정 <span className="text-gray-strong text-sm font-medium">· 눌러서 근거 보기</span>
+      </h2>
       {claims.map((c) => (
         <ClaimVerdictCard
           key={c.claimKey}
