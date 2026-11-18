@@ -13,8 +13,16 @@ type Step = 'send' | 'verify' | 'reset';
 
 const PW_RULE = /^(?=.*[a-zA-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{8,}$/;
 
-/** 비밀번호 찾기: 인증번호 보내기 → 확인(임시 토큰) → 새 비밀번호 설정. */
+/** 비밀번호 찾기: 인증번호 보내기 → 확인(임시 토큰) → 새 비밀번호 설정. 열 때마다 처음 단계부터 시작한다. */
 export default function FindPasswordModal({ open, onClose }: Props) {
+  return (
+    <ModalBase open={open} onClose={onClose}>
+      {open && <FindPasswordForm onDone={onClose} />}
+    </ModalBase>
+  );
+}
+
+function FindPasswordForm({ onDone }: { onDone?: () => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [step, setStep] = useState<Step>('send');
   const [loginId, setLoginId] = useState('');
@@ -25,16 +33,9 @@ export default function FindPasswordModal({ open, onClose }: Props) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
-    setStep('send');
-    setLoginId('');
-    setEmail('');
-    setCode('');
-    setTempToken('');
-    setNewPassword('');
     const timer = setTimeout(() => inputRef.current?.focus(), 0);
     return () => clearTimeout(timer);
-  }, [open]);
+  }, []);
 
   const run = async (fn: () => Promise<void>) => {
     setBusy(true);
@@ -68,13 +69,13 @@ export default function FindPasswordModal({ open, onClose }: Props) {
     }
     return run(async () => {
       toast.success(await resetPassword(tempToken, loginId.trim(), newPassword));
-      onClose?.();
+      onDone?.();
     });
   };
 
   const field = 'bg-gray-light text-foreground';
   return (
-    <ModalBase open={open} onClose={onClose}>
+    <>
       <h3 className="text-black-normal mb-4 text-center text-xl font-bold md:mb-6 md:text-2xl">
         비밀번호 찾기
       </h3>
@@ -128,6 +129,6 @@ export default function FindPasswordModal({ open, onClose }: Props) {
               : '비밀번호 바꾸기'}
         </Button>
       </form>
-    </ModalBase>
+    </>
   );
 }
