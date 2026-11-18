@@ -1,13 +1,5 @@
 import type { NextConfig } from 'next';
 
-function pickApiBase() {
-  const raw = process.env.API_BASE_URL;
-
-  if (!raw) return undefined;
-  const withProto = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
-  return withProto.replace(/\/+$/, '');
-}
-
 const nextConfig: NextConfig = {
   images: {
     domains: ['yt3.ggpht.com', 'i.ytimg.com', 'img.youtube.com'],
@@ -19,19 +11,9 @@ const nextConfig: NextConfig = {
     });
     return config;
   },
-
-  async rewrites() {
-    const base = pickApiBase();
-    if (!base) {
-      console.warn('[rewrites] API base URL not set. Skipping /api proxy.');
-      return [];
-    }
-    return [
-      {
-        source: '/api/:path*',
-        destination: `${base}/api/:path*`,
-      },
-    ];
+  // 소셜 로그인 실패: Spring이 /oauth2/error?error=… 로 보낸다. 따로 화면을 두지 않고 로그인 화면에서 알린다.
+  async redirects() {
+    return [{ source: '/oauth2/error', destination: '/login?socialError=1', permanent: false }];
   },
 };
 

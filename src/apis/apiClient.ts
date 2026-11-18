@@ -9,6 +9,7 @@ import {
   getTokenType,
   setTokens,
 } from '@/lib/auth/tokens';
+import { API_BASE_URL } from '@/lib/apiBase';
 
 const PATH = {
   LOGIN: '/auth/login',
@@ -47,20 +48,22 @@ async function requestRefresh(): Promise<string> {
 
   const body = res.data ?? {};
   const access = body.accessToken ?? body.data?.accessToken;
+  const refresh = body.refreshToken ?? body.data?.refreshToken;
   const type = body.tokenType ?? body.data?.tokenType ?? 'Bearer';
 
   if (!access) throw new Error('No access token in refresh response');
 
-  setTokens(access, undefined, type);
+  // 서버가 새 refresh 토큰을 주면 그것으로 바꾼다 (예전 코드는 버려서 두 번째 갱신이 실패할 수 있었음)
+  setTokens(access, refresh, type);
   return access;
 }
 
 /**
  * Axios 인스턴스
- * - baseURL을 "/api" 로 고정 (Next.js rewrites가 실제 서버로 프록시)
+ * - API 도메인을 바로 부른다 (Vercel 프록시를 거치지 않음, lib/apiBase.ts)
  */
 const apiClient = axios.create({
-  baseURL: '/api',
+  baseURL: `${API_BASE_URL}/api`,
   headers: JSON_HEADERS,
   withCredentials: true,
 });
@@ -70,6 +73,8 @@ const apiClient = axios.create({
  * - Access Token을 Authorization 헤더에 자동 추가
  */
 apiClient.interceptors.request.use((config) => {
+  // 공개 상태 조회는 로그인과 무관하다. 만료된 토큰을 붙여 401 → 로그인 화면으로 튕기지 않게 뺀다.
+  if ((config.url ?? '').startsWith('/public/')) return config;
   const token = getAccessToken();
   const type = getTokenType();
   if (token) {
