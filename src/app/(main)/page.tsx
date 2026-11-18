@@ -1,22 +1,13 @@
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 import '@/styles/globals.css';
 
-import InfoBar from '@/components/main/molecules/InfoBar';
-import SearchSection from '@/components/main/organisms/SearchSection';
-import PoliticianSection from '@/components/main/organisms/PoliticianSection';
-import HotVideosSection from '@/components/main/organisms/HotVideos';
-import SnsSection from '@/components/main/organisms/SnsSection';
+import TrendBar from '@/components/main/TrendBar';
+import SearchSection from '@/components/main/SearchSection';
 
-export default function Home() {
+export default function MainPage() {
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center gap-6 md:gap-12">
-      <InfoBar />
-      <SearchSection placeHolder={'분석을 진행할 유튜브의 url을 입력해 주세요'} />
-      <PoliticianSection />
-      <HotVideosSection />
-      <SnsSection />
+      <TrendBar />
+      <SearchSection />
     </main>
   );
 }

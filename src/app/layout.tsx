@@ -1,8 +1,8 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import '@/styles/globals.css';
 import CustomToaster from '@/components/ui/customToaster';
-import AuthInitializer from '@/components/providers/AuthInitializer';
+import AuthInitializer from '@/components/layout/AuthInitializer';
 import Footer from '@/components/footer';
 import Script from 'next/script';
 
@@ -19,16 +19,15 @@ export const metadata: Metadata = {
     default: '팩트씨커 FactSeeker',
     template: '%s | FactSeeker',
   },
-  description: '대한민국의 정치 분야 가짜뉴스를 AI로 판별하는 팩트체크 서비스',
-  keywords: ['팩트체크', '가짜뉴스', '허위정보', '정치', 'AI', 'FactSeeker', '대한민국 정치'],
+  description: '유튜브 영상과 뉴스 기사 속 주장을 공개 자료와 대조하는 팩트체크 서비스',
+  keywords: ['팩트체크', '가짜뉴스', '허위정보', 'AI', 'FactSeeker', '공공 통계'],
   icons: {
     icon: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
-  colorScheme: 'light dark',
   openGraph: {
     title: '팩트씨커 FactSeeker',
-    description: '대한민국의 정치 분야 가짜뉴스를 AI로 판별하는 팩트체크 서비스',
+    description: '유튜브 영상과 뉴스 기사 속 주장을 공개 자료와 대조하는 팩트체크 서비스',
     url: 'https://www.fact-seeker.com/',
     siteName: 'FactSeeker',
     images: [
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: '팩트씨커 FactSeeker',
-    description: '대한민국의 가짜뉴스를 AI로 판별하는 팩트체크 서비스',
+    description: '유튜브 영상과 뉴스 기사 속 주장을 공개 자료와 대조하는 팩트체크 서비스',
     images: ['https://www.fact-seeker.com/og-image.png'],
   },
   robots: {
@@ -53,6 +52,8 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
+
+export const viewport: Viewport = { colorScheme: 'light dark' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

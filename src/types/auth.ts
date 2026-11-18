@@ -16,10 +16,7 @@ export interface AuthState {
   isLoggedIn: boolean;
   user: MeResponse | null;
 
-  // actions
-  init: () => Promise<void>;
   setUser: (user: MeResponse | null) => void;
-  loginWithCredentials: (loginId: string, password: string) => Promise<void>;
-  fetchMe: () => Promise<MeResponse>;
-  logout: () => Promise<void>;
+  /** 토큰과 사용자 정보를 지운다 (로그아웃·인증 실패). */
+  clear: () => void;
 }

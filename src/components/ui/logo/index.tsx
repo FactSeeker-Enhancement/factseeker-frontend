@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import LogoStar from '@/components/ui/logo/LogoStar';
-import type { LogoProps } from '../../../types/logo';
+
+interface LogoProps {
+  type?: 'main' | 'hero';
+}
 
 const Logo = ({ type }: LogoProps) => {
   const textColor = type === 'main' ? 'text-white' : 'text-primary-normal';
