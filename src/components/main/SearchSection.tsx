@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'react-hot-toast';
 import Search from '@/components/ui/search';
-import LogoStar from '@/components/ui/logo/LogoStar';
 import { useSubmitAnalysis } from '@/hooks/useSubmitAnalysis';
 import { useSearchTracking } from '@/hooks/gtm/useSearchTracking';
 import { reportPath } from '@/utils/reportPath';
@@ -34,28 +33,20 @@ export default function SearchSection() {
   };
 
   return (
-    <div className="border-primary-light flex h-52 w-[80%] flex-col items-center justify-center rounded-2xl border-2 py-0 md:flex-row md:gap-18">
-      <p className="text-black-normal text-center text-lg font-bold md:mb-8 md:text-3xl md:leading-9">
-        <LogoStar className="-mb-2 h-4 w-4 md:h-10 md:w-10" />
-        <span className="text-primary-normal mr-1">FACT</span>
-        <span>CHECK</span>
-        <span className="block">주장 확인하기</span>
+    <div className="w-full">
+      <Search
+        value={url}
+        onChange={(e) => setUrl(e.target.value)}
+        placeHolder="유튜브 영상이나 뉴스 기사 주소를 붙여 넣으세요"
+        onClick={onSubmit}
+        onKeyDown={(e) => e.key === 'Enter' && onSubmit()}
+        loading={submitting}
+      />
+      <p className="mt-3 text-center text-xs text-white/60 md:text-sm">
+        {submitting
+          ? '분석을 요청하는 중입니다…'
+          : '영상·기사 속 확인할 수 있는 주장을 뽑아 공개 자료와 대조합니다.'}
       </p>
-
-      <div className="w-[80%] md:w-150">
-        <Search
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          placeHolder="유튜브 영상이나 뉴스 기사 주소를 입력해 주세요"
-          onClick={onSubmit}
-          onKeyDown={(e) => e.key === 'Enter' && onSubmit()}
-        />
-        <p className="text-gray-strong mt-2 ml-2 text-[10px] md:text-sm">
-          {submitting
-            ? '분석을 요청하는 중입니다…'
-            : '영상·기사 속 확인할 수 있는 주장을 뽑아 공개 자료와 대조합니다.'}
-        </p>
-      </div>
     </div>
   );
 }

@@ -39,7 +39,7 @@ export default function StatusPanel({
     >
       {!waiting && <Spinner option={{ size: 32, bgColor: '#802bff', barColor: '#ccaaff' }} />}
       <p className="text-black-normal text-sm font-semibold md:text-lg">{message(status)}</p>
-      <p className="text-gray-strong text-xs md:text-sm">
+      <p className="text-gray-strong max-w-md text-xs leading-relaxed md:text-sm">
         이 화면을 닫아도 분석은 계속됩니다. 주소를 저장해 두면 나중에 결과를 볼 수 있습니다.
       </p>
       {reconnecting && (

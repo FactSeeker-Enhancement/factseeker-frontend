@@ -4,7 +4,7 @@ export default function DefaultGroupLayout({ children }: { children: React.React
   return (
     <>
       <Header />
-      <main className="mt-4 flex flex-1 flex-col">{children}</main>
+      <main className="flex flex-1 flex-col">{children}</main>
     </>
   );
 }

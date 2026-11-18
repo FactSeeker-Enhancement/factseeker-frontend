@@ -19,6 +19,16 @@ export const VERDICT_COLOR: Record<VerdictType, string> = {
   NOT_CHECKABLE: 'bg-gray-100 text-gray-500',
 };
 
+/** 분포 막대와 주장 카드 왼쪽 띠에 쓰는 진한 색 */
+export const VERDICT_ACCENT: Record<VerdictType, string> = {
+  MATCH: 'bg-emerald-500',
+  MISMATCH: 'bg-rose-500',
+  DEPENDS: 'bg-amber-400',
+  INSUFFICIENT: 'bg-gray-400',
+  WITHHELD: 'bg-gray-300',
+  NOT_CHECKABLE: 'bg-gray-200',
+};
+
 /** 분포를 보여 줄 순서 */
 export const VERDICT_ORDER: VerdictType[] = [
   'MATCH',
@@ -45,5 +55,6 @@ export const GRADE_LABEL: Record<1 | 2 | 3, string> = {
 export const verdictLabel = (v: string) => VERDICT_LABEL[v as VerdictType] ?? v;
 export const verdictColor = (v: string) =>
   VERDICT_COLOR[v as VerdictType] ?? 'bg-gray-100 text-gray-700';
+export const verdictAccent = (v: string) => VERDICT_ACCENT[v as VerdictType] ?? 'bg-gray-300';
 export const certaintyLabel = (c: string | null) =>
   c ? (CERTAINTY_LABEL[c as Certainty] ?? null) : null;
