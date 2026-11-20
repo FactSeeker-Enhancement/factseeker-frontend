@@ -1,4 +1,5 @@
 import { Spinner } from 'basic-loading';
+import type { Delay } from '@/hooks/useStatusPolling';
 import type { JobStatusView } from '@/types/analysis';
 
 /** 진행 중 상태의 화면 문구 (전략 문서 3.1.7 "사용자에게 보이는 상태"). */
@@ -23,13 +24,20 @@ export function message(status: JobStatusView): string {
   }
 }
 
-export default function StatusPanel({
-  status,
-  reconnecting,
-}: {
-  status: JobStatusView;
-  reconnecting: boolean;
-}) {
+/** 새 상태가 늦어질 때의 안내. 짧은 끊김(10초 미만)은 띄우지 않는다. */
+export function delayMessage(delay: Delay): string | null {
+  switch (delay) {
+    case 'slow':
+      return '상태 확인이 조금 늦어지고 있어요. 분석은 계속 진행 중입니다.';
+    case 'outage':
+      return '서버에 문제가 있어 복구 중입니다. 분석은 멈추지 않았고, 복구되면 결과가 이어서 표시됩니다.';
+    default:
+      return null;
+  }
+}
+
+export default function StatusPanel({ status, delay }: { status: JobStatusView; delay: Delay }) {
+  const notice = delayMessage(delay);
   const waiting = status.phase === 'DEFERRED_BUDGET' || status.phase === 'DEFERRED_CREDIT';
   return (
     <section
@@ -42,8 +50,14 @@ export default function StatusPanel({
       <p className="text-gray-strong max-w-md text-xs leading-relaxed md:text-sm">
         이 화면을 닫아도 분석은 계속됩니다. 주소를 저장해 두면 나중에 결과를 볼 수 있습니다.
       </p>
-      {reconnecting && (
-        <p className="text-xs text-amber-700">서버와 연결이 잠시 끊겼습니다. 다시 연결하는 중…</p>
+      {notice && (
+        <p
+          className={
+            delay === 'outage' ? 'text-xs font-semibold text-red-700' : 'text-xs text-amber-700'
+          }
+        >
+          {notice}
+        </p>
       )}
     </section>
   );

@@ -12,8 +12,8 @@ interface DocState {
 }
 
 /**
- * 완료 결과 파일(CDN)을 한 번 받는다. resultUrl이 없으면(결과 게시는 6번 단계에서 붙음) 아무것도 하지 않고,
- * 화면은 상태 응답의 주장 목록으로 결과를 보여 준다. 결과는 받은 주소와 함께 저장한다.
+ * 완료 결과 파일을 한 번 받는다(CDN, 올리기 전이면 API 서버의 대체 경로). 받기 전이나 못 받으면
+ * 화면은 상태 응답의 요약으로 보여 준다. 결과는 받은 주소와 함께 저장한다.
  */
 export function useResultDocument(resultUrl: string | null | undefined) {
   const [state, setState] = useState<DocState>({ url: null, doc: null, failed: false });

@@ -9,15 +9,17 @@ import VerdictSummary, { countVerdicts } from '@/components/report/VerdictSummar
 import { useStatusPolling } from '@/hooks/useStatusPolling';
 import { useResultDocument } from '@/hooks/useResultDocument';
 import { useSearchTracking } from '@/hooks/gtm/useSearchTracking';
+import { summaryToView } from '@/types/analysis';
 
 /**
  * 결과 화면. 상태에 따라 진행·실패·결과를 바꿔 보인다.
- * 완료되면 결과 파일(CDN)을 받고, 결과 파일이 없거나 못 받으면 상태 응답의 주장 목록으로 보여 준다.
+ * 분석 중에는 상태 응답의 요약(판정·확실성·설명)을, 완료되면 결과 파일을 받아 근거까지 보여 준다.
+ * 결과 파일을 받기 전이나 못 받으면 요약으로 보여 준다.
  */
 export default function ReportView({ token, url }: { token: string; url?: string }) {
-  const { status, error } = useStatusPolling(token);
+  const { status, error, delay } = useStatusPolling(token);
   const completed = status?.phase === 'COMPLETED';
-  const { doc } = useResultDocument(completed ? status?.resultUrl : null);
+  const { doc, failed } = useResultDocument(completed ? status?.resultUrl : null);
   const { trackSearchResultLoaded } = useSearchTracking();
 
   useEffect(() => {
@@ -44,7 +46,7 @@ export default function ReportView({ token, url }: { token: string; url?: string
   }
 
   if (completed) {
-    const claims = doc?.claims ?? status.claims;
+    const claims = doc?.claims ?? status.claims.map(summaryToView);
     const distribution = doc?.distribution ?? countVerdicts(claims.map((c) => c.verdict));
     return (
       <div className="flex flex-col gap-4">
@@ -54,14 +56,15 @@ export default function ReportView({ token, url }: { token: string; url?: string
         ) : (
           <ClaimList claims={claims} />
         )}
+        {failed && <Notice text="근거를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요." />}
       </div>
     );
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <StatusPanel status={status} reconnecting={error === 'NETWORK'} />
-      <ClaimList claims={status.claims} />
+      <StatusPanel status={status} delay={delay} />
+      <ClaimList claims={status.claims.map(summaryToView)} />
     </div>
   );
 }
