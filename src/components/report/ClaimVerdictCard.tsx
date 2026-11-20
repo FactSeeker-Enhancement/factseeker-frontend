@@ -59,7 +59,11 @@ export default function ClaimVerdictCard({
           {claim.payload?.explanation && (
             <p className="text-black-normal text-sm leading-relaxed">{claim.payload.explanation}</p>
           )}
-          <EvidenceList evidences={evidences} />
+          {claim.evidencePending ? (
+            <p className="text-gray-strong text-xs md:text-sm">근거는 분석이 끝나면 보입니다.</p>
+          ) : (
+            <EvidenceList evidences={evidences} />
+          )}
         </div>
       )}
     </article>

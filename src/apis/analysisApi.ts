@@ -10,13 +10,19 @@ export async function submit(url: string): Promise<JobTicket> {
   return ticket;
 }
 
-/** 공개 상태 조회: GET /api/public/{token}/status (로그인 불필요). */
-export async function status(token: string, signal?: AbortSignal): Promise<JobStatusView> {
+/**
+ * 공개 상태 조회: GET /api/public/{token}/status (로그인 불필요).
+ * stale: Nginx가 서버 대신 이전 캐시로 답했는지(X-Cache: STALE). 서버가 잠시 멈췄거나 복구 중이라는 뜻이다.
+ */
+export async function status(
+  token: string,
+  signal?: AbortSignal,
+): Promise<{ view: JobStatusView; stale: boolean }> {
   const res = await apiClient.get<ApiWrap<JobStatusView>>(
     `/public/${encodeURIComponent(token)}/status`,
     { signal, timeout: 10_000 },
   );
   const view = res.data?.data;
   if (!view) throw new Error(res.data?.message ?? '상태 응답이 비어 있습니다.');
-  return view;
+  return { view, stale: String(res.headers?.['x-cache'] ?? '').toUpperCase() === 'STALE' };
 }
