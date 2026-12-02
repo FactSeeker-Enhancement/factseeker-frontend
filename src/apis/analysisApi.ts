@@ -1,13 +1,24 @@
 import apiClient from '@/apis/apiClient';
 import type { ApiWrap } from '@/types/api';
 import type { JobStatusView, JobTicket } from '@/types/analysis';
+import { rememberAnalysisStart } from '@/lib/analysisTiming';
 
 /** 분석 접수: POST /api/analysis → 202. 같은 콘텐츠가 이미 접수돼 있으면 그 작업의 토큰이 온다. */
 export async function submit(url: string): Promise<JobTicket> {
+  const startedAt = performance.now();
   const res = await apiClient.post<ApiWrap<JobTicket>>('/analysis', { url }, { timeout: 10_000 });
   const ticket = res.data?.data;
   if (!ticket?.token) throw new Error(res.data?.message ?? '접수 응답에 토큰이 없습니다.');
+  if (ticket.created) rememberAnalysisStart(ticket.token, startedAt);
   return ticket;
+}
+
+export async function reportFirstDisplay(token: string, elapsedMillis: number): Promise<void> {
+  await apiClient.post(
+    `/public/${encodeURIComponent(token)}/first-display`,
+    { elapsedMillis },
+    { timeout: 5000 },
+  );
 }
 
 /**
