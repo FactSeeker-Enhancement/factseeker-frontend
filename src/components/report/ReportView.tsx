@@ -10,6 +10,7 @@ import { useStatusPolling } from '@/hooks/useStatusPolling';
 import { useResultDocument } from '@/hooks/useResultDocument';
 import { useSearchTracking } from '@/hooks/gtm/useSearchTracking';
 import { summaryToView } from '@/types/analysis';
+import { useFirstVerdictMeasurement } from '@/hooks/useFirstVerdictMeasurement';
 
 /**
  * 결과 화면. 상태에 따라 진행·실패·결과를 바꿔 보인다.
@@ -21,6 +22,13 @@ export default function ReportView({ token, url }: { token: string; url?: string
   const completed = status?.phase === 'COMPLETED';
   const { doc, failed } = useResultDocument(completed ? status?.resultUrl : null);
   const { trackSearchResultLoaded } = useSearchTracking();
+  const verdictCount = completed
+    ? (doc?.claims.length ?? status?.claims.length ?? 0)
+    : (status?.claims.length ?? 0);
+  useFirstVerdictMeasurement(
+    token,
+    verdictCount > 0 && status?.phase !== 'FAILED' && status?.phase !== 'FAILED_TODAY_LIMIT',
+  );
 
   useEffect(() => {
     if (completed) trackSearchResultLoaded(status?.claims.length ?? 0);
